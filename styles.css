@@ -1,0 +1,80 @@
+.container {
+    width: 100vw;
+}
+
+.wrapper {
+    margin: 30vw auto 0;
+    width: 10vw;
+    height: 10vw;
+
+    perspective: 900px;
+    perspective-origin: 50%;
+
+    animation: 10s linear infinite orbite;
+}
+
+.cube {
+    position: relative;
+    transform-style: preserve-3d;
+
+    animation: 10s linear infinite spin;
+}
+
+.cube > div {
+    opacity: 0.5;
+    position: absolute;
+    width: 10vw;
+    height: 10vw;
+}
+
+.cube > div:hover {
+    opacity: 1;
+}
+
+.front {
+    background-color: rgb(144, 35, 120);
+    transform: translateZ(10vw);
+}
+
+.back {
+    background-color: rgb(65, 226, 180);
+}
+
+.left {
+    background-color: rgb(237, 151, 30);
+    transform: rotateY(-90deg);
+    transform-origin: left;
+}
+
+.right {
+    background-color: rgb(24, 24, 185);
+    transform: rotateY(90deg);
+    transform-origin: right;
+}
+
+.top {
+    background-color: rgb(233, 48, 48);
+    transform: rotateX(90deg);
+    transform-origin: top;
+}
+
+.bottom {
+    background-color: rgb(3, 123, 25);
+    transform: rotateX(-90deg);
+    transform-origin: bottom;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotateX(360deg) rotateY(360deg);
+    }
+}
+
+@keyframes orbite {
+    from {
+        transform: rotate(0deg) translateX(200px);
+    }
+    to {
+        transform: rotate(360deg) translateX(200px);
+    }
+}
